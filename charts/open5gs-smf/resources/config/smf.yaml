@@ -10,6 +10,7 @@ global:
 #    peer: 64
 
 smf:
+  {{- if or .Values.config.sbi.client.nrf.enabled .Values.config.sbi.client.scp.enabled }}
   sbi:
     server:
     - dev: eth0
@@ -28,6 +29,7 @@ smf:
       scp:
       - uri: {{ default (printf "http://%s-scp-sbi:7777" $open5gsName) .Values.config.sbi.client.scp.uri }}
       {{- end }}
+  {{- end }}
   pfcp:
     server:
     - dev: eth0
@@ -59,7 +61,7 @@ smf:
   #    - 127.0.0.1
   #    - ::1
   ctf:
-    enabled: auto # auto(default)|yes|no
+    enabled: auto
   {{- if .Values.config.pcrf.enabled }}
   freeDiameter: smf.conf
   {{- end }}

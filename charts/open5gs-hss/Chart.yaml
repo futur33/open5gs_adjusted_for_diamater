@@ -23,8 +23,8 @@ dependencies:
     repository: https://charts.bitnami.com/bitnami
     tags:
       - bitnami-common
-    version: 2.x.x
+    version: 2.20.2
   - name: mongodb
-    version: ~18.0.5
+    version: 15.6.24
     repository: https://charts.bitnami.com/bitnami
     condition: mongodb.enabled

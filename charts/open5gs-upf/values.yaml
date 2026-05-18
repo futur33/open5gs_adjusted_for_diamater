@@ -26,7 +26,7 @@ kubeVersion: ""
 nameOverride: ""
 ## @param fullnameOverride String to fully override open5gs-upf.fullname template
 ##
-fullnameOverride: ""
+fullnameOverride: "open5gs-upf"
 ## @param namespaceOverride String to fully override common.names.namespace
 ##
 namespaceOverride: ""
@@ -82,6 +82,8 @@ config:
     pfcp:
       dev: ""
       advertise: ""
+      smf:
+        hostname: "open5gs-smf-pfcp-headless"  # headless: bypasses kube-proxy UDP DNAT
     gtpu:
       dev: ""
       advertise: ""

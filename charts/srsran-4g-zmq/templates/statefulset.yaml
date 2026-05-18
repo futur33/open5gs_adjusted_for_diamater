@@ -18,6 +18,18 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name | quote }}
     spec:
 {{ include "srslte.imagePullSecrets" . | indent 6 }}
+      initContainers:
+      - name: wait-mme
+        image: busybox:1.36
+        command:
+        - sh
+        - -c
+        - |
+          until nslookup {{ .Values.enb.mme }} 2>&1 | grep -q "Address:.*[0-9]"; do
+            echo "Waiting for MME DNS {{ .Values.enb.mme }}..."
+            sleep 3
+          done
+          echo "MME DNS resolved"
       containers:
       - name: enb
         image: {{ template "srslte.image" . }}

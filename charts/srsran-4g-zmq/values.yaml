@@ -19,11 +19,23 @@ ue:
   k: '465B5CE8B199B49FAA5F0A2EE238A6BC'
   imsi: '999700000000001'
   imei: '353490069873319'
-  resources: {}
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 1000m
+      memory: 2Gi
 
 enb:
-  mme: open5gs-mme-s1ap
+  mme: open5gs-mme-s1ap-headless
   mcc: '999'
   mnc: '70'
   tac: '0001'
-  resources: {}
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 1000m
+      memory: 2Gi

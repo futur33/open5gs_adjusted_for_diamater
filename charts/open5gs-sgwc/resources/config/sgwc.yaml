@@ -8,6 +8,14 @@ sgwc:
   gtpc:
     server:
     - dev: "eth0"
+    {{- if .Values.config.gtpc.client.smfList }}
+    client:
+      smf:
+      {{- range .Values.config.gtpc.client.smfList }}
+      - address: {{ .address }}
+        apn: {{ .apn }}
+      {{- end }}
+    {{- end }}
   pfcp:
     server:
     - dev: "eth0"

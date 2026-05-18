@@ -17,6 +17,10 @@ upf:
       advertise: "{{ tpl .Values.config.upf.pfcp.advertise . }}"
       {{- end }}
     client:
+      {{- if .Values.config.upf.pfcp.smf.hostname }}
+      smf:
+      - address: {{ .Values.config.upf.pfcp.smf.hostname }}
+      {{- end }}
   gtpu:
     server:
     - dev: {{ default "eth0" .Values.config.upf.gtpu.dev }}

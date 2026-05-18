@@ -26,7 +26,7 @@ kubeVersion: ""
 nameOverride: ""
 ## @param fullnameOverride String to fully override open5gs-sgwu.fullname template
 ##
-fullnameOverride: ""
+fullnameOverride: "open5gs-sgwu"
 ## @param namespaceOverride String to fully override common.names.namespace
 ##
 namespaceOverride: ""
@@ -85,7 +85,7 @@ config:
     server:
     client:
       sgwc:
-        address: ""
+        address: "open5gs-sgwc-pfcp-headless"  # headless: bypasses kube-proxy UDP DNAT
 
 ## @param customOpen5gsConfig overwrite open5gs configuration file
 customOpen5gsConfig: {}
